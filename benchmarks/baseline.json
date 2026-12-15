@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "repo": "pipen-board",
+ "dist_name": "pipen-board",
+ "relation": "transitive",
+ "pinned_version": "<2,>=1.1",
+ "installed_version": "1.2.0",
+ "installed_version_inventory": "1.2.3",
+ "generated_at": "2026-12-15T14:08:02.505453-07:00",
+ "git": {
+  "default_branch": "master",
+  "base_ref": "origin/master",
+  "base_sha": "da90c3326e6a9a8d41a34a8fb73422818bb9701e",
+  "working_branch": "opt/aggressive-optimization",
+  "task": "t_322e8182",
+  "harness_commit": "5f3c11ec53bc5de8e8ea4ee04f24fc066fb4fc57",
+  "no_library_source_changes": true
+ },
+ "environment": {
+  "wsl": {
+   "wsl_distro": "Ubuntu-24.04",
+   "wsl_kernel": "6.18.40.1-microsoft-standard-WSL2",
+   "host_cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+   "cpu_count": 32,
+   "memory_gb": 23.5,
+   "uv_version": "uv 0.11.6 (x86_64-unknown-linux-gnu)",
+   "system_python": "Python 3.12.16",
+   "load_average_at_build": [
+    0.94,
+    2.7,
+    6.21
+   ],
+   "machine_note": "shared dev box; other unrelated agent workloads (langgraph/smart-cyto) were running during measurements - every timing is a median of >=5 samples"
+  },
+  "repo_venv": {
+   "version_info": "3.14",
+   "include_system_site_packages": "false",
+   "uv": "0.12.2"
+  },
+  "python_version": "3.14",
+  "python_executable": "/home/pwwang/github/pipen-board/.venv/bin/python"
+ },
+ "test_suite": {
+  "documented": "none: no tests directory; CI only builds/publishes",
+  "sync_command": null,
+  "prep_command": null,
+  "test_command": null,
+  "reproduce": null,
+  "status": "no_test_suite",
+  "counts": null,
+  "wall_seconds": null,
+  "exit_code": null,
+  "junit_xml": null,
+  "failures": [],
+  "skipped_tests": [],
+  "skip_reason": "no test suite in repo",
+  "notes": []
+ },
+ "import_time": {
+  "command": "python -c \"import pipen_board\"",
+  "runs": 5,
+  "import_seconds": {
+   "median": 0.176782,
+   "min": 0.173605,
+   "max": 3.645852,
+   "runs": [
+    3.645852,
+    0.176782,
+    0.179038,
+    0.175342,
+    0.173605
+   ]
+  },
+  "startup_seconds": {
+   "median": 0.009093,
+   "min": 0.008807,
+   "max": 0.009174,
+   "runs": [
+    0.008937,
+    0.009093,
+    0.008807,
+    0.009168,
+    0.009174
+   ]
+  },
+  "import_delta_median_seconds": 0.167689,
+  "python": "/home/pwwang/github/pipen-board/.venv/bin/python",
+  "note": "fresh interpreter per sample; startup_seconds = `python -c pass` baseline; median of --runs=5"
+ },
+ "cache_probe": {
+  "kind": "import_only",
+  "description": "import only (web UI plugin)",
+  "measurement": null,
+  "note": "first_call = first evaluation on the input; repeat_call = median of 9 subsequent evaluations in the same process on the same input; first_over_repeat_ratio is the headroom a perfect memo cache would recover. The first call can include one-time lazy imports/initialization performed inside the callable (e.g. pipen-filters' slugify imports python-slugify on first use; pipen-args' Parser caches the parsed namespace after the first parse), so the ratio is an upper bound on steady-state re-computation cost."
+ },
+ "existing_benchmarks": {
+  "found": false,
+  "checked": [
+   "benchmarks/ or bench/ or asv config in repo root",
+   "tests/** for pytest-benchmark fixtures"
+  ],
+  "files": [],
+  "benchmark_test_files": [],
+  "note": "none: no benchmark suite / pytest-benchmark tests exist in repo at base commit"
+ },
+ "immunopipe_chain": null,
+ "harness_files": [
+  "benchmarks/opt_baseline.py",
+  "benchmarks/baseline.json"
+ ],
+ "measurement_protocol": {
+  "test_suite_wall_seconds": "wall clock of the documented test command measured on a second, idle, sequential pass (timeout 1800s; junitxml report parsed for counts)",
+  "import_time": "fresh interpreter `python -c 'import <module>'` vs `python -c pass`, interleaved, median of 5; import_delta = median(import) - median(startup)",
+  "cache_probe": "code in benchmarks/opt_baseline.py: warm setup excluded, first call vs median of 9 repeated calls on identical input in one process",
+  "machine": "WSL Ubuntu-24.04 on Windows 11 host, see environment.wsl"
+ },
+ "raw": {
+  "tests": "/home/pwwang/github/.opt-run/raw/tests/pipen-board",
+  "probe": "/home/pwwang/github/.opt-run/raw/probes/pipen-board.json"
+ }
+}
