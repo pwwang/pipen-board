@@ -8,19 +8,10 @@ import sys
 from typing import TYPE_CHECKING, Any
 from pathlib import Path
 
-from panpath import PanPath
 from pipen.cli import AsyncCLIPlugin
 
-try:  # quart < 0.23
-    from quart.utils import MustReloadError, observe_changes, restart
-    _QUART_HAS_RESTART = True
-except ImportError:  # quart >= 0.23 (Python >= 3.13): `restart` -> `run_reloader`
-    from quart.utils import MustReloadError, observe_changes, run_reloader
-    _QUART_HAS_RESTART = False
-
 from .version import __version__
-from .defaults import NAME, logger
-from .quart_app import get_app
+from .constants import NAME
 
 if TYPE_CHECKING:  # pragma: no cover
     from argx import ArgumentParser, Namespace
@@ -108,6 +99,8 @@ class PipenCliBoardPlugin(AsyncCLIPlugin):
 
     async def parse_args(self, known_parsed, unparsed_argv) -> Namespace:
         """Parse the arguments"""
+        from panpath import PanPath
+
         # split the args into two parts, separated by `--`
         # the first part is the args for pipen_cli_config
         # the second part is the args for the pipeline
@@ -126,6 +119,15 @@ class PipenCliBoardPlugin(AsyncCLIPlugin):
 
     async def exec_command(self, args: Namespace) -> None:
         """Execute the command"""
+        from .defaults import logger
+        from .quart_app import get_app
+
+        try:  # quart < 0.23
+            from quart.utils import MustReloadError, observe_changes, restart
+            _quart_has_restart = True
+        except ImportError:  # quart >= 0.23: `restart` -> `run_reloader`
+            from quart.utils import MustReloadError, observe_changes, run_reloader
+            _quart_has_restart = False
 
         if args.loglevel == "auto":
             logger.setLevel("DEBUG" if args.dev else "INFO")
@@ -134,7 +136,7 @@ class PipenCliBoardPlugin(AsyncCLIPlugin):
 
         if (
             args.dev
-            and not _QUART_HAS_RESTART
+            and not _quart_has_restart
             and os.environ.get("QUART_RUN_MAIN") != "true"
         ):
             # quart >= 0.23 supervises the server from a parent process,
@@ -202,7 +204,7 @@ class PipenCliBoardPlugin(AsyncCLIPlugin):
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
-        if _QUART_HAS_RESTART:
+        if _quart_has_restart:
             if reload_:
                 restart()
         elif shutdown_event.is_set():
