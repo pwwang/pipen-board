@@ -6,8 +6,6 @@ import sys
 import selectors
 from typing import TYPE_CHECKING
 
-import websocket
-from panpath import PanPath
 from pipen.utils import get_marked, get_logger
 from pipen.pluginmgr import plugin
 
@@ -81,6 +79,8 @@ class PipenBoardPlugin:
             return
 
         # Now that we are spawned by pipen-board
+        import websocket
+
         port = int(port[12:])
         self.ws = websocket.WebSocket()
         self.ws.connect(f"ws://localhost:{port}/ws")
@@ -101,6 +101,8 @@ class PipenBoardPlugin:
         if not self.ws:
             return
 
+        from panpath import PanPath
+
         data = {}
         diagram = PanPath(pipen.outdir).joinpath("diagram.svg")
         if await diagram.a_is_file():
@@ -120,6 +122,8 @@ class PipenBoardPlugin:
     async def on_complete(self, pipen: Pipen, succeeded: bool):
         data = {"succeeded": succeeded}
         if succeeded:
+            from panpath import PanPath
+
             reports_dir = PanPath(pipen.outdir).joinpath("REPORTS")
             if (
                 await reports_dir.joinpath("index.html").a_is_file()
