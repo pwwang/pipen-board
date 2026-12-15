@@ -1,0 +1,238 @@
+{
+ "repo": "pipen-board",
+ "suite": {
+  "rc": 0,
+  "wall_s": 0.89,
+  "tail": ".........................                                                [100%]\n============================= slowest 5 durations ==============================\n0.14s call     tests/property/test_data_manager.py::test_config_data_captures_outdir_value\n0.07s call     tests/property/test_data_manager.py::test_get_prev_run_outdir_string_path\n0.04s call     tests/property/test_runtime_api.py::test_job_tree_matches_job_directory\n0.03s call     tests/property/test_data_manager.py::test_data_manager_get_data_response_contract\n0.03s call     tests/property/test_runtime_api.py::test_run_endpoint_prevents_concurrent_runs\n25 passed in 0.68s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_log_filter_handles_any_args",
+   "pre_fix_commit": "7dbe92f6b55002ace389a14ad15addd214362834",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "../../../../pipen-board/.venv/lib/python3.14/site-packages/simplug/__init__.py:1321: in impl\n    raise NoSuchHookSpec(hook.__name__)\nE   simplug.NoSuchHookSpec: on_job_running\nE   Failing test case: test_log_filter_handles_any_args(\nE       args=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_log_filter_handles_any_args\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.95s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_proc_start_reports_proc_size",
+   "pre_fix_commit": "30ccabef79737d7d779e361b73055099863c9a4c",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       procname='X',  # or any other generated value\nE       size=0,  # or any other generated value\nE       jobs_len=0,  # or any other generated value\nE       group_name=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_plugin_on_proc_start_reports_proc_size\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.78s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_connect_handles_nohup_and_foreign_stdin",
+   "pre_fix_commit": "869cbb501893c9b0c6ae2acbaaa85e217c5ac007",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.7,
+   "tail": "s_cli_plugin.py::test_plugin_connect_handles_nohup_and_foreign_stdin\n  <unknown>:112: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_plugin_connect_handles_nohup_and_foreign_stdin\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 2.44s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_detection_pages_contract",
+   "pre_fix_commit": "681e26eda427e865b179bdda777b619eaa43386d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "  tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-403/test_plugin_on_complete_report0'),\nE       succeeded=False,  # or any other generated value\nE       index_html=False,  # or any other generated value\nE       pages_n=0,  # or any other generated value\nE       procs_n=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_detection_pages_contract\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.30s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_path_is_outdir",
+   "pre_fix_commit": "f40401b8b2f9e708ea044d33a6d5a4daee48813c",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "st_defaults_cli_plugin.py::test_plugin_on_complete_reports_path_is_outdir\n  <unknown>:105: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_path_is_outdir\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 0.36s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_cli_parse_args_signature_and_split",
+   "pre_fix_commit": "9ea6b547218aade03427de12ab76030443c2f875",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x70294643bce0>,\nE       with_delim=False,  # or any other generated value\nE       pre=[],  # or any other generated value\nE       post=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_cli_parse_args_signature_and_split\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.45s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_cli_dev_logger_level",
+   "pre_fix_commit": "87c623a93fe4e4d61fa058abb6b2db645bcd4858",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "x/pipen-board-87c623a93f/pipen_board/cli.py:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n    print(\" *       |   ||   |__| \\|    |__)\\__//--\\| \\ |__/\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_cli_dev_logger_level\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 warnings in 0.20s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_cli_quart_reloader_delegation",
+   "pre_fix_commit": "f9143ae26b95c3d2ee8ff26d7f3bc059bc21cd6c",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "Error: cannot import name 'restart' from 'quart.utils' (/home/pwwang/github/pipen-board/.venv/lib/python3.14/site-packages/quart/utils.py)\nE   Failing test case: test_cli_quart_reloader_delegation(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x761c4fc7fce0>,\nE       port=1024,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_cli_quart_reloader_delegation\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.39s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_defaults_logger_isolated_from_pipen_file_logger",
+   "pre_fix_commit": "6f0642bc85afed1db43a0d62aa3133e3e64a1c6a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "pipen_board/plugin.py:194: in PipenBoardPlugin\n    @plugin.impl\n     ^^^^^^^^^^^\n../../../../pipen-board/.venv/lib/python3.14/site-packages/simplug/__init__.py:1321: in impl\n    raise NoSuchHookSpec(hook.__name__)\nE   simplug.NoSuchHookSpec: on_job_running\n=========================== short test summary info ============================\nFAILED tests/property/test_defaults_cli_plugin.py::test_defaults_logger_isolated_from_pipen_file_logger\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.21s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_captures_outdir_value",
+   "pre_fix_commit": "05bd3798239a059708f2e9128f60f2446bd497a5",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "    from yunpath import AnyPath\nE   ModuleNotFoundError: No module named 'yunpath'\nE   Failing test case: test_config_data_captures_outdir_value(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7ca63424cd60>,\nE       outdir='',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_config_data_captures_outdir_value\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.78s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_includes_name_default_and_value",
+   "pre_fix_commit": "0ce0f6b17f5c08de8a503af76b8d5d44c0d299b1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.6,
+   "tail": "roperty/test_data_manager.py::test_config_data_includes_name_default_and_value\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_config_data_includes_name_default_and_value\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.29s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_additional_overrides_nested",
+   "pre_fix_commit": "87b8e2d97b31135cc0291e4fff77e7bc47434c20",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.8,
+   "tail": "\ntests/property/test_data_manager.py::test_config_data_additional_overrides_nested\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_config_data_additional_overrides_nested\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.44s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_single_process_args_flatten_policy",
+   "pre_fix_commit": "3569f9a3814bf3c5880fffb9859f802957b13938",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "y/test_data_manager.py::test_config_data_single_process_args_flatten_policy\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_config_data_single_process_args_flatten_policy\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 0.39s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_procgroup_ns_arguments",
+   "pre_fix_commit": "cdb7bc6aee518d70b2476a0f2ea1b4ea1a5f4fdb",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "n option.\n\ntests/property/test_data_manager.py::test_config_data_procgroup_ns_arguments\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_config_data_procgroup_ns_arguments\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.01s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_get_prev_run_outdir_string_path",
+   "pre_fix_commit": "0c5579c64faa7cd35989700e7b7250a87739eb0f",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.6,
+   "tail": "also an option.\n\ntests/property/test_data_manager.py::test_get_prev_run_outdir_string_path\n  <unknown>:112: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_get_prev_run_outdir_string_path\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.19s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_worker_serializes_errors",
+   "pre_fix_commit": "d7f328a60cd2b4f3a0a1e82073e3627828677859",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "E   Failing test case: test_config_data_worker_serializes_errors(\nE       # The test always failed when commented parts were varied together.\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7c80fe218d60>,\nE       errmsg='',  # or any other generated value\nE       dataset={},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_config_data_worker_serializes_errors\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.04s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_data_manager_get_data_response_contract",
+   "pre_fix_commit": "80a22cd10939b823694cbeb6e4000b2ede74de45",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.1,
+   "tail": "\ntests/property/test_data_manager.py::test_data_manager_get_data_response_contract\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_data_manager_get_data_response_contract\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.72s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_on_complete_sets_finished_and_stops_running",
+   "pre_fix_commit": "329e3cf8539982f2030aff220ddcfe21aa82fbfa",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.8,
+   "tail": "roperty/test_data_manager.py::test_on_complete_sets_finished_and_stops_running\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_on_complete_sets_finished_and_stops_running\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.45s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_stop_pipeline_when_not_running",
+   "pre_fix_commit": "61f121b103074338c1a62558a57b3a9d5816b2aa",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "../../../../pipen-board/.venv/lib/python3.14/site-packages/simplug/__init__.py:1321: in impl\n    raise NoSuchHookSpec(hook.__name__)\nE   simplug.NoSuchHookSpec: on_job_running\nE   Failing test case: test_stop_pipeline_when_not_running(\nE       running=False,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_stop_pipeline_when_not_running\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.32s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_stop_pipeline_terminates_process_tree",
+   "pre_fix_commit": "81bed44ae349da00bf136cb2954f0c389153e846",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "    raise NoSuchHookSpec(hook.__name__)\nE   simplug.NoSuchHookSpec: on_job_running\nE   Failing test case: test_stop_pipeline_terminates_process_tree(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7e9cc47c0d60>,\nE       modes=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_data_manager.py::test_stop_pipeline_terminates_process_tree\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.42s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_additional_gh_url_strict_validation",
+   "pre_fix_commit": "d00377b0231ed76baa37d2891c13808e70fd1c83",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "n option.\n\ntests/property/test_runtime_api.py::test_additional_gh_url_strict_validation\n  <unknown>:112: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_runtime_api.py::test_additional_gh_url_strict_validation\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 0.57s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_run_pipeline_early_failure",
+   "pre_fix_commit": "5ecb9c48e8aeca8099cabdc9ef84791a1b67894d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "ng is also an option.\n\ntests/property/test_runtime_api.py::test_run_pipeline_early_failure\n  <unknown>:112: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_runtime_api.py::test_run_pipeline_early_failure - ...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 1.10s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_job_tree_matches_job_directory",
+   "pre_fix_commit": "1cbe283a72dafc27be7a1be1bd8ebf719c464754",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": " is also an option.\n\ntests/property/test_runtime_api.py::test_job_tree_matches_job_directory\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_runtime_api.py::test_job_tree_matches_job_directory\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 0.71s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_run_endpoint_prevents_concurrent_runs",
+   "pre_fix_commit": "b3d1bb619f3bf5f6a710bc91f11ba26a02941e89",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "tion.\n\ntests/property/test_runtime_api.py::test_run_endpoint_prevents_concurrent_runs\n  <unknown>:114: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_runtime_api.py::test_run_endpoint_prevents_concurrent_runs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 0.38s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_rerun_endpoint_requires_command_and_reschedules",
+   "pre_fix_commit": "7f9c47ea4830820bf58f5dca8ca9105b147fc81b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "y/test_runtime_api.py::test_rerun_endpoint_requires_command_and_reschedules\n  <unknown>:112: SyntaxWarning: \"\\|\" is an invalid escape sequence. Such sequences will not work in the future. Did you mean \"\\\\|\"? A raw string is also an option.\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/property/test_runtime_api.py::test_rerun_endpoint_requires_command_and_reschedules\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 warnings in 0.45s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
