@@ -1,0 +1,835 @@
+{
+ "repo": "pipen-board",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_log_filter_handles_any_args",
+   "invariant": "PluginNameLogFilter.filter never raises on arbitrary logging record args, returns False for non-int 's' status values, and maps int HTTP status codes 200/304/404/5xx to DEBUG/WARNING/ERROR filtered by logger level.",
+   "primary_fix": "41f1dbe34b681164eb06551431c1065fd260d93e",
+   "fix_commits": [
+    "41f1dbe34b681164eb06551431c1065fd260d93e"
+   ],
+   "pre_fix_commit": "7dbe92f6b55002ace389a14ad15addd214362834",
+   "demonstrated": "confirmed: FAILED at pre-fix 7dbe92f6b5"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_proc_start_reports_proc_size",
+   "invariant": "PipenBoardPlugin.on_proc_start reports njobs equal to proc.size (not len(proc.jobs)) for any process and procgroup.",
+   "primary_fix": "121abb7455344c6fbdbc9db6f2df214ff799a0a0",
+   "fix_commits": [
+    "121abb7455344c6fbdbc9db6f2df214ff799a0a0"
+   ],
+   "pre_fix_commit": "30ccabef79737d7d779e361b73055099863c9a4c",
+   "demonstrated": "confirmed: FAILED at pre-fix 30ccabef79"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_connect_handles_nohup_and_foreign_stdin",
+   "invariant": "PipenBoardPlugin._connect degrades to ws=None without raising when stdin is unreadable, selector registration is denied, the selector times out, or stdin is not pipen-board spawn input.",
+   "primary_fix": "5e2922a07fc5c1efd2b45304a12afa4e649ab4f6",
+   "fix_commits": [
+    "5e2922a07fc5c1efd2b45304a12afa4e649ab4f6"
+   ],
+   "pre_fix_commit": "869cbb501893c9b0c6ae2acbaaa85e217c5ac007",
+   "demonstrated": "confirmed: FAILED at pre-fix 869cbb5018"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_detection_pages_contract",
+   "invariant": "On completion, reports are reported iff the run succeeded and REPORTS has index.html plus a non-empty pages directory, with the report path equal to the pipeline outdir.",
+   "primary_fix": "ff9bef75b7e487ac61d2e3f576dbb2b07d7312ec",
+   "fix_commits": [
+    "ff9bef75b7e487ac61d2e3f576dbb2b07d7312ec"
+   ],
+   "pre_fix_commit": "681e26eda427e865b179bdda777b619eaa43386d",
+   "demonstrated": "confirmed: FAILED at pre-fix 681e26eda4"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_path_is_outdir",
+   "invariant": "When completion detects a valid report build, the reported REPORTS path is the outdir parent of REPORTS rather than the REPORTS directory itself.",
+   "primary_fix": "ff2cc1c28f17157d2ee2947b39392d8bcd39bcbc",
+   "fix_commits": [
+    "ff2cc1c28f17157d2ee2947b39392d8bcd39bcbc"
+   ],
+   "pre_fix_commit": "f40401b8b2f9e708ea044d33a6d5a4daee48813c",
+   "demonstrated": "confirmed: FAILED at pre-fix f40401b8b2"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_cli_parse_args_signature_and_split",
+   "invariant": "PipenCliBoardPlugin.parse_args accepts (known_parsed, unparsed_argv), splits sys.argv at the first '--' into parser args and pipeline_args, and normalizes workdir/schema_dir to PanPath.",
+   "primary_fix": "4178eb7c106c1339441dac21be0032d1e56b4a11",
+   "fix_commits": [
+    "4178eb7c106c1339441dac21be0032d1e56b4a11",
+    "26ed91f0d3b3071a2797185e867fb93e74879981"
+   ],
+   "pre_fix_commit": "9ea6b547218aade03427de12ab76030443c2f875",
+   "demonstrated": "confirmed: FAILED at pre-fix 9ea6b54721"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_cli_dev_logger_level",
+   "invariant": "In exec_command, 'auto' loglevel selects DEBUG iff --dev else INFO, while explicit loglevels map to their upper-case logging levels independent of --dev.",
+   "primary_fix": "463a32cd04a91eb77de553fefac344a771e1dfe3",
+   "fix_commits": [
+    "463a32cd04a91eb77de553fefac344a771e1dfe3"
+   ],
+   "pre_fix_commit": "87c623a93fe4e4d61fa058abb6b2db645bcd4858",
+   "demonstrated": "confirmed: FAILED at pre-fix 87c623a93f"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_cli_quart_reloader_delegation",
+   "invariant": "Under quart>=0.23 dev mode, the parent process delegates to run_reloader and returns before get_app, while the QUART_RUN_MAIN=true child serves the app without calling run_reloader.",
+   "primary_fix": "effe3b6502ed744d9444512ad274d15b89783373",
+   "fix_commits": [
+    "effe3b6502ed744d9444512ad274d15b89783373"
+   ],
+   "pre_fix_commit": "f9143ae26b95c3d2ee8ff26d7f3bc059bc21cd6c",
+   "demonstrated": "confirmed: FAILED at pre-fix f9143ae26b"
+  },
+  {
+   "nodeid": "tests/property/test_defaults_cli_plugin.py::test_defaults_logger_isolated_from_pipen_file_logger",
+   "invariant": "The board CLI logger is an independent logging.Logger named 'pipen-board' with a RichHandler, distinct from pipen's 'pipen.board' file logger.",
+   "primary_fix": "28d9e1b2c11fc1835456bd6def2930973864e4f5",
+   "fix_commits": [
+    "28d9e1b2c11fc1835456bd6def2930973864e4f5"
+   ],
+   "pre_fix_commit": "6f0642bc85afed1db43a0d62aa3133e3e64a1c6a",
+   "demonstrated": "confirmed: FAILED at pre-fix 6f0642bc85"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_captures_outdir_value",
+   "invariant": "Pipeline config data always captures the pipeline outdir as str(pipeline.outdir), including cloud-style paths, rather than leaving it None.",
+   "primary_fix": "e12d3dc2b03802fdefea2bbfcbe5caa2d0fce292",
+   "fix_commits": [
+    "e12d3dc2b03802fdefea2bbfcbe5caa2d0fce292"
+   ],
+   "pre_fix_commit": "05bd3798239a059708f2e9128f60f2446bd497a5",
+   "demonstrated": "confirmed: FAILED at pre-fix 05bd379823"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_includes_name_default_and_value",
+   "invariant": "Pipeline config data always includes the PIPELINE_OPTIONS name entry with type str, default pipeline.name, readonly True, and value/placeholder equal to override name or pipeline.name.",
+   "primary_fix": "53ff99a41e8c49577ef107342e9f0c09770f4821",
+   "fix_commits": [
+    "53ff99a41e8c49577ef107342e9f0c09770f4821"
+   ],
+   "pre_fix_commit": "0ce0f6b17f5c08de8a503af76b8d5d44c0d299b1",
+   "demonstrated": "confirmed: FAILED at pre-fix 0ce0f6b17f"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_additional_overrides_nested",
+   "invariant": "Additional config merged into pipeline config recursively overrides matching loaded values while preserving untouched base keys.",
+   "primary_fix": "beba03a184768c8be811fea7b15f311f55453ad4",
+   "fix_commits": [
+    "beba03a184768c8be811fea7b15f311f55453ad4"
+   ],
+   "pre_fix_commit": "87b8e2d97b31135cc0291e4fff77e7bc47434c20",
+   "demonstrated": "confirmed: FAILED at pre-fix 87b8e2d97b"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_single_process_args_flatten_policy",
+   "invariant": "Pipeline config adds the args_flatten plugin option only when configured True or when unset on a single-process pipeline, with bool/True/default/readonly metadata.",
+   "primary_fix": "2456aad8de68c5a25ed8ae81ac9137f1f859f500",
+   "fix_commits": [
+    "2456aad8de68c5a25ed8ae81ac9137f1f859f500"
+   ],
+   "pre_fix_commit": "3569f9a3814bf3c5880fffb9859f802957b13938",
+   "demonstrated": "confirmed: FAILED at pre-fix 3569f9a381"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_procgroup_ns_arguments",
+   "invariant": "ProcGroup annotation arguments preserve nested ns option structure and per-term type/value instead of being overwritten by ProcGroup.DEFAULTS.",
+   "primary_fix": "2e55738f5e89cd545f0bf7a5f94d1bae776ebb11",
+   "fix_commits": [
+    "2e55738f5e89cd545f0bf7a5f94d1bae776ebb11"
+   ],
+   "pre_fix_commit": "cdb7bc6aee518d70b2476a0f2ea1b4ea1a5f4fdb",
+   "demonstrated": "confirmed: FAILED at pre-fix cdb7bc6aee"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_get_prev_run_outdir_string_path",
+   "invariant": "DataManager._get_prev_run resolves a string outdir from config as a PanPath and captures diagram.svg and REPORTS when REPORTS/pages contains *.js files.",
+   "primary_fix": "cad17fe743c8ad3ebbf754ff68b47ce506af2cd3",
+   "fix_commits": [
+    "cad17fe743c8ad3ebbf754ff68b47ce506af2cd3"
+   ],
+   "pre_fix_commit": "0c5579c64faa7cd35989700e7b7250a87739eb0f",
+   "demonstrated": "confirmed: FAILED at pre-fix 0c5579c64f"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_config_data_worker_serializes_errors",
+   "invariant": "The config-data worker subprocess always sends and closes its pipe, serializing any exception or JSON failure as a JSON {'error': ...} payload and normal results as JSON data.",
+   "primary_fix": "68f8df05d89829b9b64d9ba8f988918bf80a23f6",
+   "fix_commits": [
+    "68f8df05d89829b9b64d9ba8f988918bf80a23f6"
+   ],
+   "pre_fix_commit": "d7f328a60cd2b4f3a0a1e82073e3627828677859",
+   "demonstrated": "confirmed: FAILED at pre-fix d7f328a60c"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_data_manager_get_data_response_contract",
+   "invariant": "DataManager.get_data reports runStarted matching the running state (never isRunning) and returns config/run data after applying the preset.",
+   "primary_fix": "f40401b8b2f9e708ea044d33a6d5a4daee48813c",
+   "fix_commits": [
+    "f40401b8b2f9e708ea044d33a6d5a4daee48813c"
+   ],
+   "pre_fix_commit": "80a22cd10939b823694cbeb6e4000b2ede74de45",
+   "demonstrated": "confirmed: FAILED at pre-fix 80a22cd109"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_on_complete_sets_finished_and_stops_running",
+   "invariant": "DataManager.on_complete parses dict or JSON data, captures REPORTS when present, sets running False and FINISHED True, and broadcasts the final state.",
+   "primary_fix": "d8bf52d52896226c4623a678cfdd67f0397e3539",
+   "fix_commits": [
+    "d8bf52d52896226c4623a678cfdd67f0397e3539"
+   ],
+   "pre_fix_commit": "329e3cf8539982f2030aff220ddcfe21aa82fbfa",
+   "demonstrated": "confirmed: FAILED at pre-fix 329e3cf853"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_stop_pipeline_when_not_running",
+   "invariant": "DataManager.stop_pipeline returns ok False with a message and leaves state untouched when no pipeline is running.",
+   "primary_fix": "9b6a80584c3497b978eb912f787f5afadbfea32d",
+   "fix_commits": [
+    "9b6a80584c3497b978eb912f787f5afadbfea32d"
+   ],
+   "pre_fix_commit": "61f121b103074338c1a62558a57b3a9d5816b2aa",
+   "demonstrated": "confirmed: FAILED at pre-fix 61f121b103"
+  },
+  {
+   "nodeid": "tests/property/test_data_manager.py::test_stop_pipeline_terminates_process_tree",
+   "invariant": "DataManager.stop_pipeline sends SIGINT and terminates/kills every child process and the parent while tolerating already-gone processes, then marks running False and FINISHED error.",
+   "primary_fix": "5449b0a820c6b3bf37614f66ecd9aa1ccc8ed865",
+   "fix_commits": [
+    "5449b0a820c6b3bf37614f66ecd9aa1ccc8ed865",
+    "ec9958eab0d730dabc16a167bee81442b64ccfa8"
+   ],
+   "pre_fix_commit": "81bed44ae349da00bf136cb2954f0c389153e846",
+   "demonstrated": "confirmed: FAILED at pre-fix 81bed44ae3"
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_additional_gh_url_strict_validation",
+   "invariant": "Loading a gh:// additional config whose path does not have user/repo/file_path raises ValueError 'Invalid gh:// URL' before any network retrieval.",
+   "primary_fix": "d787e27a285f039219b888f497913a407e7771cc",
+   "fix_commits": [
+    "d787e27a285f039219b888f497913a407e7771cc"
+   ],
+   "pre_fix_commit": "d00377b0231ed76baa37d2891c13808e70fd1c83",
+   "demonstrated": "confirmed: FAILED at pre-fix d00377b023"
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_run_pipeline_early_failure",
+   "invariant": "DataManager.run_pipeline tolerates stdin write RuntimeError from an early-exiting process, captures all stdout chunks, and sets FINISHED True for exit 0 or 'error' otherwise while clearing running.",
+   "primary_fix": "a3e28d01c6f8c00b7558026497effae5838137c0",
+   "fix_commits": [
+    "a3e28d01c6f8c00b7558026497effae5838137c0"
+   ],
+   "pre_fix_commit": "5ecb9c48e8aeca8099cabdc9ef84791a1b67894d",
+   "demonstrated": "confirmed: FAILED at pre-fix 5ecb9c48e8"
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_job_tree_matches_job_directory",
+   "invariant": "The job tree API returns a preorder-id tree matching exactly the files of workdir/name/proc/job, with correct full paths and children only on directories, and [] for a missing job directory.",
+   "primary_fix": "3569f9a3814bf3c5880fffb9859f802957b13938",
+   "fix_commits": [
+    "3569f9a3814bf3c5880fffb9859f802957b13938"
+   ],
+   "pre_fix_commit": "1cbe283a72dafc27be7a1be1bd8ebf719c464754",
+   "demonstrated": "confirmed: FAILED at pre-fix 1cbe283a72"
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_run_endpoint_prevents_concurrent_runs",
+   "invariant": "POST /api/run refuses to schedule a pipeline with ok False and an already-running message while data_manager.running is truthy, and returns ok True otherwise.",
+   "primary_fix": "afa5258456fcc1129ee5787bb2661eb62fb725e7",
+   "fix_commits": [
+    "afa5258456fcc1129ee5787bb2661eb62fb725e7"
+   ],
+   "pre_fix_commit": "b3d1bb619f3bf5f6a710bc91f11ba26a02941e89",
+   "demonstrated": "confirmed: FAILED at pre-fix b3d1bb619f"
+  },
+  {
+   "nodeid": "tests/property/test_runtime_api.py::test_rerun_endpoint_requires_command_and_reschedules",
+   "invariant": "POST /api/pipeline/rerun returns ok False with an error when data_manager._command is unset, and returns ok True when a command is available to rerun.",
+   "primary_fix": "e05afac585c67591698432ed5116178313605c17",
+   "fix_commits": [
+    "e05afac585c67591698432ed5116178313605c17"
+   ],
+   "pre_fix_commit": "7f9c47ea4830820bf58f5dca8ca9105b147fc81b",
+   "demonstrated": "confirmed: FAILED at pre-fix 7f9c47ea48"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "effe3b6502ed744d9444512ad274d15b89783373",
+   "date": "2026-10-08",
+   "subject": "fix: enhance PipenCliBoardPlugin to support reloader behavior for quart >= 0.23",
+   "module": "pipen_board/cli.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_cli_quart_reloader_delegation",
+   "reason": null
+  },
+  {
+   "sha": "121abb7455344c6fbdbc9db6f2df214ff799a0a0",
+   "date": "2025-12-16",
+   "subject": "fix: update njobs calculation to use proc.size instead of len(proc.jobs), since on_proc_start doesn't have all jobs initiated",
+   "module": "pipen_board/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_proc_start_reports_proc_size",
+   "reason": null
+  },
+  {
+   "sha": "4178eb7c106c1339441dac21be0032d1e56b4a11",
+   "date": "2025-11-14",
+   "subject": "fix: update parse_args method signature to include known_parsed and unparsed_argv",
+   "module": "pipen_board/cli.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_cli_parse_args_signature_and_split",
+   "reason": null
+  },
+  {
+   "sha": "ff9bef75b7e487ac61d2e3f576dbb2b07d7312ec",
+   "date": "2025-07-29",
+   "subject": "fix: update reports directory check in PipenBoardPlugin",
+   "module": "pipen_board/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_detection_pages_contract",
+   "reason": null
+  },
+  {
+   "sha": "e12d3dc2b03802fdefea2bbfcbe5caa2d0fce292",
+   "date": "2025-03-04",
+   "subject": "fix: fix cloud outdir not being captured",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_config_data_captures_outdir_value",
+   "reason": null
+  },
+  {
+   "sha": "78be17fb1df0ee8c3e1cead9d819902bd8f856ee",
+   "date": "2024-06-18",
+   "subject": "deps: Update frontend dependencies and fix crossorigin issue in index.html",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend dependency/build and index.html crossorigin fix only - no Python library runtime surface"
+  },
+  {
+   "sha": "68f8df05d89829b9b64d9ba8f988918bf80a23f6",
+   "date": "2024-01-12",
+   "subject": "fix: pop error in subprocess while try to retrieve configuration data",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_config_data_worker_serializes_errors",
+   "reason": null
+  },
+  {
+   "sha": "41f1dbe34b681164eb06551431c1065fd260d93e",
+   "date": "2023-11-20",
+   "subject": "Fix PluginNameLogFilter bug when record.args[\"s\"] is not an integer",
+   "module": "pipen_board/defaults.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_log_filter_handles_any_args",
+   "reason": null
+  },
+  {
+   "sha": "02009ff8a11b27a2c43a64e038bf171609e37ebc",
+   "date": "2023-10-27",
+   "subject": "Fix error when setting up plugin options",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "34b7859f9d3d945d8065a86732a977672d3045de",
+   "date": "2023-10-22",
+   "subject": "Fix linting",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": null,
+   "reason": "linting/style only - no runtime change"
+  },
+  {
+   "sha": "91f6dc64ad5607f1ccf11617a9e9c266a617b56b",
+   "date": "2023-10-17",
+   "subject": "Fix a bug when adding plugin options to procs while they are empty for pipeline",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "8e5349f9cbb66d79f246f474f019e31b4471c924",
+   "date": "2023-10-17",
+   "subject": "Fix ignore procgroup-linked arguments when it's empty string and pgarg is null or undefined",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "7c19707a4578b54868913ea7592152c6d336bf10",
+   "date": "2023-10-17",
+   "subject": "Fix converting empty string to 0 with auto type",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "6d05d021ba9239d52a54257c4d8ad8ac7449eb25",
+   "date": "2023-10-17",
+   "subject": "Fix redundant arguments in exported toml linked to procgroup arguments",
+   "module": "example/example.py",
+   "kind": "code",
+   "test": null,
+   "reason": "example pipeline script and frontend assets only - no library runtime change"
+  },
+  {
+   "sha": "f317ae918036a209c3cbdf5a6430a3625f8127ae",
+   "date": "2023-10-17",
+   "subject": "Fix unnecessary update of bound procgroup values",
+   "module": "example/example.py",
+   "kind": "code",
+   "test": null,
+   "reason": "example pipeline script and frontend assets only - no library runtime change"
+  },
+  {
+   "sha": "bca4368868c732cb35a88f6f442be66052e0680f",
+   "date": "2023-09-01",
+   "subject": "\ud83d\udc84 Fix run/stop button blocks the process list on the left side in running tab",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "09e2bb73ecea01f85826faa038192de8ca5d780f",
+   "date": "2023-08-29",
+   "subject": "\ud83d\udc1b Fix load config from generated TOML",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "f954d39db378cfbaf37fd981454d34a93a708ce9",
+   "date": "2023-08-08",
+   "subject": "\ud83d\udc1b Fix setting plugin_opts when no preset plugin_opts",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "example TOML and frontend assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "5e2922a07fc5c1efd2b45304a12afa4e649ab4f6",
+   "date": "2023-07-29",
+   "subject": "Fix error when pipen running with nohup",
+   "module": "pipen_board/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_plugin_connect_handles_nohup_and_foreign_stdin",
+   "reason": null
+  },
+  {
+   "sha": "c9318dd18fff0efbec08ab323507424fa2c8d85e",
+   "date": "2023-07-28",
+   "subject": "\ud83d\udc1b Fix error when switch to TOML for arrays for json options",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "7b664d72ba8b37535e371b8cf0eecc4768381787",
+   "date": "2023-07-28",
+   "subject": "\ud83c\udfa8 Click description area to stick it before window loses focus (#18)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "778c340cc3df07cbb329fbfd9deb5af93cacc479",
+   "date": "2023-07-25",
+   "subject": "\ud83d\udc1b Stick descript even when browser loses focus (#18)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "78ed29e2f4ab4fdb0f84d1dc5d36f35db4d858cf",
+   "date": "2023-07-25",
+   "subject": "\ud83c\udfa8 Highlight only job.* files (#16)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "549f4e7cbfd3e4481c243242ceb7d3a8562636c6",
+   "date": "2023-07-25",
+   "subject": "\ud83d\udc84 Make Textareas expandable horizontally (#19)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "9bdd9ce1fdffb93508877bef5109df749a7f1a09",
+   "date": "2023-07-25",
+   "subject": "\u2728 Allow using toml format for json input (#20)",
+   "module": "example/example.py",
+   "kind": "code",
+   "test": null,
+   "reason": "example pipeline script and frontend assets only - no library runtime change"
+  },
+  {
+   "sha": "d787e27a285f039219b888f497913a407e7771cc",
+   "date": "2023-07-24",
+   "subject": "\ud83d\udc1b Strict checking for --additional from github (#17)",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_runtime_api.py::test_additional_gh_url_strict_validation",
+   "reason": null
+  },
+  {
+   "sha": "d00377b0231ed76baa37d2891c13808e70fd1c83",
+   "date": "2023-07-20",
+   "subject": "\ud83c\udfa8 Align the job list in running tab #15",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "0bd134591f6b557a2050da8999ad7a6b59932398",
+   "date": "2023-07-20",
+   "subject": "\ud83d\udc1b Fix websocket connection over https",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "8a051d17cb26d32fd1bb1546699d8e48607f8c9e",
+   "date": "2023-07-20",
+   "subject": "\ud83d\udc1b Adjust history list table (#14)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS assets and dependency metadata only - no Python library runtime surface"
+  },
+  {
+   "sha": "00ee15d5e815a7ca437364e599568155d2cfd319",
+   "date": "2023-06-29",
+   "subject": "\ud83d\udc84 Fix gap of the bottom of the file preview",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "4092831702928eb86eda95ed4c94ea827a77f9fa",
+   "date": "2023-06-27",
+   "subject": "\ud83d\udc84 Fix image not contained in preview",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "dd605262527aa54be5e14702bbfcb605d0f8af83",
+   "date": "2023-06-26",
+   "subject": "\ud83d\udc1b Fix ui when both pgarg and readonly set for options",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "e05afac585c67591698432ed5116178313605c17",
+   "date": "2023-06-24",
+   "subject": "\ud83d\ude91 Fix re-run after server restarts",
+   "module": "pipen_board/quart_app.py",
+   "kind": "code",
+   "test": "tests/property/test_runtime_api.py::test_rerun_endpoint_requires_command_and_reschedules",
+   "reason": null
+  },
+  {
+   "sha": "a3e28d01c6f8c00b7558026497effae5838137c0",
+   "date": "2023-06-22",
+   "subject": "\ud83d\udc1b Fix when command fails early",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_runtime_api.py::test_run_pipeline_early_failure",
+   "reason": null
+  },
+  {
+   "sha": "cad17fe743c8ad3ebbf754ff68b47ce506af2cd3",
+   "date": "2023-06-22",
+   "subject": "\ud83d\ude91 Fix outdir not converted to Path when was given",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_get_prev_run_outdir_string_path",
+   "reason": null
+  },
+  {
+   "sha": "33ace7a2fc7b7f0ae68628b4ea5e8453970ba194",
+   "date": "2023-06-22",
+   "subject": "\ud83d\udc1b Fix saveas not working when no changes",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "6a03d62675561b28245e9420153976edc26c5d9a",
+   "date": "2023-06-19",
+   "subject": "\u270f\ufe0f Fix messages when creating new instances",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "ff2cc1c28f17157d2ee2947b39392d8bcd39bcbc",
+   "date": "2023-06-19",
+   "subject": "\ud83d\ude91 Fix report path when run finishes",
+   "module": "pipen_board/plugin.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_plugin_on_complete_reports_path_is_outdir",
+   "reason": null
+  },
+  {
+   "sha": "f40401b8b2f9e708ea044d33a6d5a4daee48813c",
+   "date": "2023-06-19",
+   "subject": "0.6.0 (#13)",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_data_manager_get_data_response_contract",
+   "reason": null
+  },
+  {
+   "sha": "beba03a184768c8be811fea7b15f311f55453ad4",
+   "date": "2023-06-15",
+   "subject": "\u2728 Allow additional config to override loaded config (#9)",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_config_data_additional_overrides_nested",
+   "reason": null
+  },
+  {
+   "sha": "8fec3092cdb437819cf21232ccafc175a44143bb",
+   "date": "2023-06-14",
+   "subject": "\ud83d\udc84 Fix scrollbar for large dimension of file in preview",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "53ff99a41e8c49577ef107342e9f0c09770f4821",
+   "date": "2023-06-13",
+   "subject": "\ud83d\ude91 Fix name not included in config toml",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_config_data_includes_name_default_and_value",
+   "reason": null
+  },
+  {
+   "sha": "a65dc06d681a24e2dc90bb7b85c106ebe3c502bd",
+   "date": "2023-06-12",
+   "subject": "\ud83d\udc1b Fix error not removed from store for some options",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "258bb0325e15be91cd808fb17a371b34a0946361",
+   "date": "2023-06-07",
+   "subject": "\ud83d\udc1b Fix hidden processes not show correctly",
+   "module": "example/example.py",
+   "kind": "code",
+   "test": null,
+   "reason": "example pipeline script and frontend assets only - no library runtime change"
+  },
+  {
+   "sha": "2e55738f5e89cd545f0bf7a5f94d1bae776ebb11",
+   "date": "2023-06-02",
+   "subject": "\ud83d\udc1b Fix ns options of ProcGroup arguments not being parsed correctly",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_config_data_procgroup_ns_arguments",
+   "reason": null
+  },
+  {
+   "sha": "0a837bc8b94002f7be61a91ee43020b6cc62171c",
+   "date": "2023-06-02",
+   "subject": "\ud83d\udc84 Fix the item width of the choice options",
+   "module": "example/example.py",
+   "kind": "code",
+   "test": null,
+   "reason": "example pipeline script and frontend assets only - no library runtime change"
+  },
+  {
+   "sha": "bcb194c92177e3d007a695584307451a428c7319",
+   "date": "2023-06-01",
+   "subject": "\ud83d\udc1b Fix error indicator in configuration sidebar stays in running tab",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "afa5258456fcc1129ee5787bb2661eb62fb725e7",
+   "date": "2023-06-01",
+   "subject": "\ud83d\udc1b Fix when pipeline fails to start and prevent running pipeline when the pipeline is already running (#7)",
+   "module": "pipen_board/quart_app.py",
+   "kind": "code",
+   "test": "tests/property/test_runtime_api.py::test_run_endpoint_prevents_concurrent_runs",
+   "reason": null
+  },
+  {
+   "sha": "64b886b2a95b15ab3b10a2670f44a03461babf3c",
+   "date": "2023-05-30",
+   "subject": "\ud83d\udc1b Fix data manager boolean evaluation in use_cached check",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": null,
+   "reason": "use_cached parameter and its boolean check were removed in the 0.6.0 data-manager refactor; no current runtime surface to test"
+  },
+  {
+   "sha": "d8bf52d52896226c4623a678cfdd67f0397e3539",
+   "date": "2023-05-26",
+   "subject": "\ud83d\udc1b Fix pipeline running control",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_on_complete_sets_finished_and_stops_running",
+   "reason": null
+  },
+  {
+   "sha": "463a32cd04a91eb77de553fefac344a771e1dfe3",
+   "date": "2023-05-25",
+   "subject": "\ud83d\udc1b Fix logger level with --dev",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_cli_dev_logger_level",
+   "reason": null
+  },
+  {
+   "sha": "2456aad8de68c5a25ed8ae81ac9137f1f859f500",
+   "date": "2023-05-24",
+   "subject": "\ud83d\udc1b Fix arguments not taken to run for single process (#6)",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_config_data_single_process_args_flatten_policy",
+   "reason": null
+  },
+  {
+   "sha": "3569f9a3814bf3c5880fffb9859f802957b13938",
+   "date": "2023-05-24",
+   "subject": "\ud83d\udc1b Fix wrong file retrieved from file tree of jobs (#4)",
+   "module": "pipen_board/apis.py",
+   "kind": "code",
+   "test": "tests/property/test_runtime_api.py::test_job_tree_matches_job_directory",
+   "reason": null
+  },
+  {
+   "sha": "188cfb8e6066956d6edca625470a77893f3f8422",
+   "date": "2023-05-23",
+   "subject": "\u2728 Allow reloading job tree (#2)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "ec9958eab0d730dabc16a167bee81442b64ccfa8",
+   "date": "2023-05-23",
+   "subject": "\ud83d\udd27 Refactor process termination code and fix bugs",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_stop_pipeline_terminates_process_tree",
+   "reason": null
+  },
+  {
+   "sha": "28d9e1b2c11fc1835456bd6def2930973864e4f5",
+   "date": "2023-05-23",
+   "subject": "\ud83d\udc1b Fix log2file logs being overwritten by this plugin (#5)",
+   "module": "pipen_board/defaults.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_defaults_logger_isolated_from_pipen_file_logger",
+   "reason": null
+  },
+  {
+   "sha": "5449b0a820c6b3bf37614f66ecd9aa1ccc8ed865",
+   "date": "2023-05-23",
+   "subject": "\ud83d\udc1b Fix child process termination in data manager",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_stop_pipeline_terminates_process_tree",
+   "reason": null
+  },
+  {
+   "sha": "9b6a80584c3497b978eb912f787f5afadbfea32d",
+   "date": "2023-05-11",
+   "subject": "\ud83c\udfa8 Allow re-run and stop the pipeline (#1)",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_data_manager.py::test_stop_pipeline_when_not_running",
+   "reason": null
+  },
+  {
+   "sha": "4bfb0b2bad8ae9e8bdcb95628803d47cef048ef2",
+   "date": "2023-04-18",
+   "subject": "\u267b\ufe0f Fix `from_pipen_board` function not returning",
+   "module": "pipen_board/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "from_pipen_board helper was removed in a later package refactor; no current public API surface to test"
+  },
+  {
+   "sha": "a1d90cc9e430f228b7a4ec222c479fba915a6c59",
+   "date": "2023-04-18",
+   "subject": "\ud83d\udc1b Fix descriptions of process and running options not showing",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  },
+  {
+   "sha": "26ed91f0d3b3071a2797185e867fb93e74879981",
+   "date": "2023-04-17",
+   "subject": "\ud83d\udc1b Fix workdir not set when getting config data",
+   "module": "pipen_board/data_manager.py",
+   "kind": "code",
+   "test": "tests/property/test_defaults_cli_plugin.py::test_cli_parse_args_signature_and_split",
+   "reason": null
+  },
+  {
+   "sha": "37c68f57e78889b59cb24c3ee52795ed375fba99",
+   "date": "2023-04-17",
+   "subject": "\ud83d\udc1b Fix frontend/build not included in package",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "packaging/CI build configuration only - no runtime code"
+  },
+  {
+   "sha": "2a4a3525310d84e2fea4747a5e8a3224b9292530",
+   "date": "2023-04-17",
+   "subject": "\ud83d\udc9a Fix python version in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow configuration only - no runtime code"
+  },
+  {
+   "sha": "a0de38dc5c95bc0618c63ddbc4423079727dca32",
+   "date": "2023-04-17",
+   "subject": "\ud83d\udc1b Fix error persist for input options when input cleared",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "frontend Svelte/CSS/JS assets only - no Python library runtime surface"
+  }
+ ]
+}

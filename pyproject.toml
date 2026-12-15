@@ -37,6 +37,7 @@ dev = [
     "cloudsh>=0.3",
     "python-dotenv>=1",
     "panpath[gs,async-gs]>=0.4",
+    "hypothesis>=6.141.1",
 ]
 
 [build-system]
