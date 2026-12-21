@@ -13,7 +13,6 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
 from panpath import PanPath
 from slugify import slugify
 
@@ -1096,11 +1095,6 @@ def test_websocket_handler_dispatch(tmp_path, monkeypatch):
     asyncio.run(apis.ws_web_disconn({}))
 
 
-@pytest.mark.xfail(
-    reason="apis.job_get_file uses `async for i, line in enumerate(f)` on an "
-    "AsyncTextIOWrapper, raising TypeError for text files > 1MB",
-    strict=True,
-)
 def test_job_get_file_bigtext(tmp_path):
     import pipen_board.quart_app as qa
 
@@ -1116,4 +1110,4 @@ def test_job_get_file_bigtext(tmp_path):
         json={"path": str(big_file), "proc": "P1", "job": 0},
     )
     assert body["type"] == "bigtext"
-    assert len(body["content"].splitlines()) == 102
+    assert body["content"] == ("a" * 2000 + "\n") * 100

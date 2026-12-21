@@ -421,9 +421,9 @@ async def job_get_file():
             # read first 100 lines
             lines = []
             async with path.a_open() as f:
-                async for i, line in enumerate(f):
+                async for line in f:
                     lines.append(line)
-                    if i > 100:
+                    if len(lines) >= 100:
                         break
             return {"type": "bigtext", "content": "".join(lines)}
 
