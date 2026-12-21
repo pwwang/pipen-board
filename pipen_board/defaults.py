@@ -4,12 +4,8 @@ import logging
 from typing import Awaitable, Callable, Coroutine
 
 from rich.logging import RichHandler
-from hypercorn.config import Config as HyperConfig
-from hypercorn.asyncio import serve
-from quart import Quart as _Quart
-from quart.json.provider import DefaultJSONProvider
 
-NAME = "board"
+from .constants import NAME  # noqa: F401
 
 # Use a different logger to avoid writing the logs from this plugin in
 # terminal to the file (by plugin log2file)
@@ -47,36 +43,56 @@ logger.addFilter(PluginNameLogFilter())
 logging.getLogger("asyncio").setLevel(logging.WARNING)
 
 
-class UnsortedJSONProvider(DefaultJSONProvider):
-    sort_keys = False
+def _build_quart_types() -> None:
+    """Define the Quart types lazily.
+
+    Importing quart and hypercorn is expensive and only needed once the web
+    server is actually started (or a Quart app is requested).
+    """
+    from hypercorn.config import Config as HyperConfig
+    from hypercorn.asyncio import serve
+    from quart import Quart as _Quart
+    from quart.json.provider import DefaultJSONProvider
+
+    class UnsortedJSONProvider(DefaultJSONProvider):
+        sort_keys = False
+
+    # Subclass Quart to allow using logger
+    class Quart(_Quart):
+        json_provider_class = UnsortedJSONProvider
+
+        def run_task(
+            self,
+            host: str = "127.0.0.1",
+            port: int = 5000,
+            debug: bool | None = None,
+            ca_certs: str | None = None,
+            certfile: str | None = None,
+            keyfile: str | None = None,
+            shutdown_trigger: Callable[..., Awaitable[None]] | None = None,
+        ) -> Coroutine[None, None, None]:
+            config = HyperConfig()
+            config.access_log_format = "%(r)s %(s)s %(b)s %(D)s"
+            config.accesslog = logger
+            config.bind = [f"{host}:{port}"]
+            config.ca_certs = ca_certs
+            config.certfile = certfile
+            if debug is not None:
+                self.debug = debug
+            config.errorlog = config.accesslog
+            config.keyfile = keyfile
+
+            return serve(self, config, shutdown_trigger=shutdown_trigger)
+
+    globals()["UnsortedJSONProvider"] = UnsortedJSONProvider
+    globals()["Quart"] = Quart
 
 
-# Subclass Quart to allow using logger
-class Quart(_Quart):
-    json_provider_class = UnsortedJSONProvider
-
-    def run_task(
-        self,
-        host: str = "127.0.0.1",
-        port: int = 5000,
-        debug: bool | None = None,
-        ca_certs: str | None = None,
-        certfile: str | None = None,
-        keyfile: str | None = None,
-        shutdown_trigger: Callable[..., Awaitable[None]] | None = None,
-    ) -> Coroutine[None, None, None]:
-        config = HyperConfig()
-        config.access_log_format = "%(r)s %(s)s %(b)s %(D)s"
-        config.accesslog = logger
-        config.bind = [f"{host}:{port}"]
-        config.ca_certs = ca_certs
-        config.certfile = certfile
-        if debug is not None:
-            self.debug = debug
-        config.errorlog = config.accesslog
-        config.keyfile = keyfile
-
-        return serve(self, config, shutdown_trigger=shutdown_trigger)
+def __getattr__(name: str):
+    if name in ("Quart", "UnsortedJSONProvider"):
+        _build_quart_types()
+        return globals()[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 SECTION_PIPELINE_OPTIONS = "PIPELINE_OPTIONS"
