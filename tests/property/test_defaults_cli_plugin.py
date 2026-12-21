@@ -320,6 +320,8 @@ def test_cli_parse_args_signature_and_split(monkeypatch, with_delim, pre, post):
 def test_cli_dev_logger_level(monkeypatch):
     import pipen_board.cli as cli_mod
     from pipen_board import defaults
+    import pipen_board.quart_app as quart_app_mod
+    import quart.utils as quart_utils
 
     class _FakeApp:
         async def run_task(self, **kwargs):
@@ -333,11 +335,11 @@ def test_cli_dev_logger_level(monkeypatch):
         for loglevel in ("auto", "debug", "info", "warning", "error", "critical"):
             for dev in (False, True):
                 with monkeypatch.context() as m:
-                    m.setattr(cli_mod, "_QUART_HAS_RESTART", True)
-                    m.setattr(cli_mod, "get_app", lambda args: _FakeApp())
+                    m.setattr(quart_utils, "restart", lambda: None, raising=False)
                     m.setattr(
-                        cli_mod, "observe_changes", _fake_observe, raising=False
+                        quart_utils, "observe_changes", _fake_observe, raising=False
                     )
+                    m.setattr(quart_app_mod, "get_app", lambda args: _FakeApp())
                     plugin = object.__new__(cli_mod.PipenCliBoardPlugin)
                     args = SimpleNamespace(loglevel=loglevel, dev=dev, port=18521)
                     asyncio.run(plugin.exec_command(args))
@@ -356,15 +358,17 @@ def test_cli_dev_logger_level(monkeypatch):
 def test_cli_quart_reloader_delegation(monkeypatch, port):
     import pipen_board.cli as cli_mod
     from pipen_board import defaults
+    import pipen_board.quart_app as quart_app_mod
+    import quart.utils as quart_utils
 
     old_level = defaults.logger.level
     try:
         reload_calls = []
         get_app_calls = []
         with monkeypatch.context() as m:
-            m.setattr(cli_mod, "_QUART_HAS_RESTART", False)
+            m.delattr(quart_utils, "restart", raising=False)
             m.setattr(
-                cli_mod,
+                quart_utils,
                 "run_reloader",
                 lambda: reload_calls.append(1),
                 raising=False,
@@ -375,7 +379,7 @@ def test_cli_quart_reloader_delegation(monkeypatch, port):
                 get_app_calls.append(1)
                 raise AssertionError("get_app called before reloader re-exec")
 
-            m.setattr(cli_mod, "get_app", _boom)
+            m.setattr(quart_app_mod, "get_app", _boom)
             plugin = object.__new__(cli_mod.PipenCliBoardPlugin)
             args = SimpleNamespace(loglevel="auto", dev=True, port=port)
             asyncio.run(plugin.exec_command(args))
@@ -393,16 +397,16 @@ def test_cli_quart_reloader_delegation(monkeypatch, port):
             return None
 
         with monkeypatch.context() as m:
-            m.setattr(cli_mod, "_QUART_HAS_RESTART", False)
+            m.delattr(quart_utils, "restart", raising=False)
             m.setattr(
-                cli_mod,
+                quart_utils,
                 "run_reloader",
                 lambda: reload_calls.append(2),
                 raising=False,
             )
             m.setenv("QUART_RUN_MAIN", "true")
-            m.setattr(cli_mod, "get_app", lambda args: _FakeApp())
-            m.setattr(cli_mod, "observe_changes", _obs, raising=False)
+            m.setattr(quart_app_mod, "get_app", lambda args: _FakeApp())
+            m.setattr(quart_utils, "observe_changes", _obs, raising=False)
             plugin = object.__new__(cli_mod.PipenCliBoardPlugin)
             args = SimpleNamespace(loglevel="auto", dev=True, port=port)
             asyncio.run(plugin.exec_command(args))
